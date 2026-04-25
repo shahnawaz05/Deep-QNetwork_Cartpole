@@ -1,3 +1,22 @@
+# DQN on CartPole (Mini Project 1)
+
+This folder trains a **DQN (Deep Q-Network: Q-learning where Q(s,a) is approximated by a neural network)** on **CartPole-v1**.
+
+Outputs go to `results/`:
+- `trained_model.pt`
+- `training_metrics.json`
+- `learning_curve.png`
+
+## Run (using the shared Python 3.12 venv)
+
+From `c:\Users\sn4177\Desktop\Reinforcement Learning`:
+
+```powershell
+.\.venv312\Scripts\python.exe -m pip install -r "Deep QNetwork_Cartpole\mini_project_1_dqn_cartpole\requirements.txt"
+.\.venv312\Scripts\python.exe "Deep QNetwork_Cartpole\mini_project_1_dqn_cartpole\train.py"
+.\.venv312\Scripts\python.exe "Deep QNetwork_Cartpole\mini_project_1_dqn_cartpole\evaluate.py"
+```
+
 # DQN on CartPole: Pole Balancing via Deep Q-Learning
 
 A small, portfolio-ready **reinforcement learning (RL: learning a policy from trial-and-error feedback instead of labeled input-output pairs)** project. It implements **DQN (Deep Q-Network: Q-learning where the action-value function is approximated by a neural network)** on **CartPole-v1** from **Gymnasium (the maintained RL environment API forked from OpenAI Gym)**.
@@ -150,11 +169,20 @@ CartPole-v1 is officially “solved” in Gymnasium’s stats sense when a **mov
 
 ## Results (placeholder — fill with your run)
 
-After you train, update this section with your numbers and keep the plot path valid for GitHub rendering.
+This run produced the following artifacts under `results/`:
+- `training_metrics.json`
+- `learning_curve.png`
 
-- **Convergence (rough)**: ___ episodes to mean(last 50) ≈ 450+  
-- **Final greedy eval mean**: ___ / 500  
-- **Approx. environment steps**: sum of `episode_rewards` in JSON (since reward +1 per step)
+Summary from `results/training_metrics.json`:
+
+- **Episodes**: 200  
+- **Approx. environment steps** (sum of episode returns): **16,038**  
+- **Best episode return**: **400 / 500**  
+- **Mean return (last 50 episodes)**: **186.5 / 500**
+
+Interpretation:
+- The agent improved (it can sometimes reach 400 steps), but it **did not fully solve** CartPole yet.
+- If you re-run training (or tune hyperparameters), you should aim for a learning curve that plateaus near **500** and a moving average ≥ **475**.
 
 ## Plot
 
